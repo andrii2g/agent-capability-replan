@@ -52,17 +52,21 @@ func TestRunStopsWithoutActions(t *testing.T) {
 	}
 }
 
-func TestRunStopsOnRepeatedState(t *testing.T) {
+func TestRunStopsOnUnchangedReservationFailure(t *testing.T) {
 	start := State{CaseAAvailable: true}
 	calls := 0
 	_, err := Run(start, func(a Action) Attempt {
 		calls++
-		if calls > 1 {
+		if calls > 2 {
 			t.Fatal("retried a failed step without a new observation")
 		}
-		return Attempt{Action: a, Observed: start, Failure: "no change"}
+		ready, _ := PrepareLabel.Apply(start)
+		if a == PrepareLabel {
+			return Attempt{Action: a, Observed: ready}
+		}
+		return Attempt{Action: a, Observed: ready, Failure: "no change"}
 	})
-	if err == nil {
-		t.Fatal("expected a stalled execution error")
+	if err == nil || calls != 2 {
+		t.Fatalf("expected a stalled execution error after 2 calls, got %v after %d", err, calls)
 	}
 }

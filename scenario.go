@@ -2,7 +2,11 @@ package main
 
 type Scenario string
 
-const Replan Scenario = "replan"
+const (
+	Normal     Scenario = "normal"
+	Replan     Scenario = "replan"
+	Impossible Scenario = "impossible"
+)
 
 // World holds the actual exhibit state, which can change between observations.
 type World struct {
@@ -43,11 +47,18 @@ func (w *World) Execute(action Action) Attempt {
 	}
 	w.state = next
 
-	// The case is taken after preparation returns its observation, before
-	// the next attempt. The reservation will discover the change.
-	if action == PrepareLabel && w.scenario == Replan {
-		w.state.CaseAAvailable = false
-		result.Event = "Case A became unavailable"
+	// Inject any change after taking the preparation snapshot. The next
+	// reservation will discover it. Only the world knows the scenario.
+	if action == PrepareLabel {
+		switch w.scenario {
+		case Replan:
+			w.state.CaseAAvailable = false
+			result.Event = "Case A became unavailable"
+		case Impossible:
+			w.state.CaseAAvailable = false
+			w.state.CaseBAvailable = false
+			result.Event = "Both cases became unavailable"
+		}
 	}
 	return result
 }

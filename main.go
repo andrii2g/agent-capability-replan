@@ -16,7 +16,7 @@ func main() {
 func runCLI(args []string, stdout, stderr io.Writer) int {
 	flags := flag.NewFlagSet("agent-capability-replan", flag.ContinueOnError)
 	flags.SetOutput(stderr)
-	name := flags.String("scenario", string(Replan), "museum scenario (replan)")
+	name := flags.String("scenario", string(Replan), "museum scenario (normal, replan, impossible)")
 	out := flags.String("out", "output/plan.svg", "destination for the SVG diagram")
 	if err := flags.Parse(args); err != nil {
 		if err == flag.ErrHelp {
@@ -29,8 +29,10 @@ func runCLI(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	scenario := Scenario(*name)
-	if scenario != Replan {
-		fmt.Fprintf(stderr, "unknown scenario %q\n", scenario)
+	switch scenario {
+	case Normal, Replan, Impossible:
+	default:
+		fmt.Fprintf(stderr, "unknown scenario %q (choose normal, replan or impossible)\n", scenario)
 		return 2
 	}
 	if !strings.EqualFold(filepath.Ext(*out), ".svg") {
