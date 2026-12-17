@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
+	"strings"
 )
 
 func main() {
@@ -15,6 +17,7 @@ func runCLI(args []string, stdout, stderr io.Writer) int {
 	flags := flag.NewFlagSet("agent-capability-replan", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	name := flags.String("scenario", string(Replan), "museum scenario (replan)")
+	out := flags.String("out", "output/plan.svg", "destination for the SVG diagram")
 	if err := flags.Parse(args); err != nil {
 		if err == flag.ErrHelp {
 			return 0
@@ -30,6 +33,10 @@ func runCLI(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "unknown scenario %q\n", scenario)
 		return 2
 	}
+	if !strings.EqualFold(filepath.Ext(*out), ".svg") {
+		fmt.Fprintln(stderr, "-out must be an .svg file")
+		return 2
+	}
 
 	world := NewWorld(scenario)
 	trace, err := Run(world.Observe(), world.Execute)
@@ -38,5 +45,10 @@ func runCLI(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	fmt.Fprint(stdout, trace.Report())
+	if err := saveSVG(*out, trace); err != nil {
+		fmt.Fprintln(stderr, "write diagram:", err)
+		return 1
+	}
+	fmt.Fprintln(stdout, "\nDiagram saved to", *out)
 	return 0
 }
