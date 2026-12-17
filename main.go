@@ -1,5 +1,9 @@
 package main
 
+//go:generate go run . -scenario normal -out examples/normal.svg
+//go:generate go run . -scenario replan -out examples/replan.svg
+//go:generate go run . -scenario impossible -out examples/impossible.svg
+
 import (
 	"flag"
 	"fmt"

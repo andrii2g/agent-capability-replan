@@ -56,6 +56,14 @@ func TestBundledScenarios(t *testing.T) {
 			if err := xml.Unmarshal(data, &svg); err != nil || !bytes.Contains(data, []byte(tc.outcome)) {
 				t.Fatalf("expected SVG showing %q, parse error: %v", tc.outcome, err)
 			}
+			example := filepath.Join("examples", string(tc.scenario)+".svg")
+			saved, err := os.ReadFile(example)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(data, saved) {
+				t.Errorf("%s is stale. Regenerate with go generate ./...", example)
+			}
 		})
 	}
 }

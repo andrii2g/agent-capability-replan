@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="726" viewBox="0 0 1120 726" role="img" aria-labelledby="title desc">
+  <title id="title">Museum assistant · Mount an exhibit label</title>
+  <desc id="desc">Plan 1. Prepare label: done. Both cases became unavailable. Reserve Case A: failed. Mount label: skipped. Plan 2. No valid plan. Label preparations: 1.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #18343d; font-size: 21px }
+    .heading { font-size: 25px; font-weight: 650 }
+    .small { font-size: 16px }
+    .caps { font-weight: 700; font-size: 14px; letter-spacing: 1.6px }
+    .done { color: #087353 }
+    .failed { color: #b63232 }
+    .skipped { color: #596971 }
+    .step rect { fill: #fff; stroke: #cad9d8; stroke-width: 1.5 }
+    .failed rect { fill: #fff1ed; stroke: #e8aaa0 }
+    .skipped rect { fill: none; stroke: #a2afb4; stroke-dasharray: 7 5 }
+    .step text { font-weight: 600 }
+    .step .caps, .skipped text { fill: currentColor }
+    .step circle { fill: currentColor }
+    .symbol { fill: none; stroke: white; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round }
+    .metric { font-size: 34px; font-weight: 700 }
+    .caption { font-size: 17px; fill: #38565d }
+  </style>
+  <rect width="100%" height="100%" fill="#f8f8f4"/>
+  <rect width="100%" height="120" fill="#123540"/>
+  <g transform="translate(46 35)" fill="none" stroke="#f3cb86" stroke-width="3" stroke-linejoin="round">
+    <path d="M1 15 28 0 55 15Z M5 42H51 M1 49H55 M10 21V37 M22 21V37 M34 21V37 M46 21V37"/>
+  </g>
+  <text x="128" y="49" class="caps" style="fill:#f3cb86;letter-spacing:3px">MUSEUM ASSISTANT</text>
+  <text x="126" y="88" style="font-size:32px;font-weight:650;fill:#fff">Mount an exhibit label</text>
+  <g transform="translate(788 0)" fill="none" stroke="#669198" stroke-width="2">
+    <path d="M0 120V60A36 36 0 0 1 72 60V120 M96 120V53A45 45 0 0 1 186 53V120 M210 120V60A36 36 0 0 1 282 60V120"/>
+    <path d="M12 120V98H60V120 M110 120V98H172V120 M222 120V98H270V120"/>
+    <g stroke="#f3cb86" stroke-linejoin="round">
+      <path d="M29 98V93Q5 67 30 64V55H42V64Q67 67 43 93V98 M21 78H51 M27 55H45"/>
+      <path d="M134 98V84C134 74 117 67 123 54Q125 49 133 48V36H149V48Q157 49 159 54C165 67 148 74 148 84V98 M128 36H154 M122 58H160 M124 66H158 M128 98H154"/>
+      <path d="M240 98V90Q226 86 226 74H266Q266 86 252 90V98 M233 98H259 M226 79H266"/>
+    </g>
+  </g>
+  <g transform="translate(48 204)" data-plan="1">
+    <text y="-35" class="heading">Initial plan</text>
+    <text x="464" y="-37" text-anchor="end" class="caps" style="fill:#587078">PLAN 01</text>
+    <g transform="translate(0 0)" class="step done">
+      <rect width="464" height="84" rx="12"/>
+      <circle cx="40" cy="42" r="17"/>
+      <path class="symbol" d="M32 42 38 48 48 36"/>
+      <text x="74" y="49">Prepare label</text>
+      <text x="442" y="47" text-anchor="end" class="caps" style="text-transform:uppercase">done</text>
+      <path d="M40 84V134" stroke="#56837a" stroke-width="2.5"/>
+      <path d="M34 131 40 143 46 131Z" fill="#56837a"/>
+    </g>
+    <g transform="translate(0 0)">
+      <path d="M40 102 52 114 40 126 28 114Z" fill="#ce7600" stroke="#f8f8f4" stroke-width="2"/>
+      <text x="74" y="120" style="font-size:18px;font-weight:600;fill:#935402">Both cases became unavailable</text>
+    </g>
+    <g transform="translate(0 144)" class="step failed">
+      <rect width="464" height="84" rx="12"/>
+      <circle cx="40" cy="42" r="17"/>
+      <path class="symbol" d="M34 36 46 48 M34 48 46 36"/>
+      <text x="74" y="37">Reserve Case A</text>
+      <text x="74" y="62" class="small" style="fill:currentColor;font-weight:400">case unavailable</text>
+      <text x="442" y="47" text-anchor="end" class="caps" style="text-transform:uppercase">failed</text>
+      <path d="M40 84V144" stroke="#9ba9b0" stroke-width="2" stroke-dasharray="5 5"/>
+    </g>
+    <g transform="translate(0 288)" class="step skipped">
+      <rect width="464" height="84" rx="12"/>
+      <circle cx="40" cy="42" r="17"/>
+      <path class="symbol" d="M33 42H47"/>
+      <text x="74" y="49">Mount label</text>
+      <text x="442" y="47" text-anchor="end" class="caps" style="text-transform:uppercase">skipped</text>
+    </g>
+  </g>
+  <g transform="translate(608 204)" data-plan="2">
+    <text y="-35" class="heading">Revised plan</text>
+    <text x="464" y="-37" text-anchor="end" class="caps" style="fill:#587078">PLAN 02</text>
+    <path d="M-96 186 C-12 186 -84 42 -9 42" fill="none" stroke="#7250b1" stroke-width="3"/>
+    <path d="M-13 35 -1 42 -13 49Z" fill="#7250b1"/>
+    <rect width="464" height="84" rx="12" fill="#f0ebfa" stroke="#c6b6e4" stroke-width="1.5"/>
+    <text x="20" y="32" class="caps" style="fill:#66419a">OBSERVED AFTER FAILURE</text>
+    <text x="20" y="61" style="font-size:18px;font-weight:600">Label ready  ·  Case A taken  ·  Case B taken</text>
+    <path d="M40 84V134" stroke="#7250b1" stroke-width="2.5"/>
+    <path d="M34 131 40 143 46 131Z" fill="#7250b1"/>
+    <g transform="translate(0 144)">
+      <rect width="464" height="84" rx="12" fill="#fff2da" stroke="#dfbb73"/>
+      <text x="232" y="49" text-anchor="middle" style="font-weight:600;fill:#845219">No valid plan</text>
+    </g>
+  </g>
+  <g transform="translate(0 618)">
+    <rect width="100%" height="108" fill="#f7ebd2"/>
+    <text x="48" y="47" class="heading">Goal unreachable</text>
+    <text x="48" y="77" class="caption">No label mounted</text>
+    <g text-anchor="middle">
+      <text x="507" y="49" class="metric">1</text>
+      <text x="507" y="77" class="caption">Replans</text>
+      <text x="721" y="49" class="metric">1</text>
+      <text x="721" y="77" class="caption">Failed attempts</text>
+      <g transform="translate(1120 0)">
+        <text x="-145" y="49" class="metric">1</text>
+        <text x="-145" y="77" class="caption">Label preparations</text>
+      </g>
+    </g>
+  </g>
+</svg>
